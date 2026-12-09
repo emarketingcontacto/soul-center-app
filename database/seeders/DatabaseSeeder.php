@@ -15,11 +15,18 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        if (User::where('role', 'admin')->exists()) {
+            $this->command?->info('Ya existe un administrador principal');
+            return;
+        }
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        User::create([
+            'name' => 'Administrador',
+            'email' => 'emarketing.contacto@gmail.com',
+            'password' => '123456',
+            'role' => 'admin',
         ]);
+
+        $this->command?->info('Administrador inicial creado con exito!');
     }
 }

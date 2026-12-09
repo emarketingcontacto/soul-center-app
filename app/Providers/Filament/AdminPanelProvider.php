@@ -16,6 +16,7 @@ use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use Illuminate\Support\Facades\Schema;
 //filament calendar
 use Saade\FilamentFullCalendar\FilamentFullCalendarPlugin;
 //use Filament\Widgets\AccountWidget;
@@ -25,7 +26,10 @@ class AdminPanelProvider extends PanelProvider
 {
     public function panel(Panel $panel): Panel
     {
-        $businessName = BusinessSetting::first()?->name ?? 'Soul Center';
+        $businessName = Schema::hasTable('business_settings') ?
+                (BusinessSetting::query()->value('name') ??
+                    'Nuevo Spa')
+                        : 'Nuevo Spa';
 
         return $panel
             ->default()

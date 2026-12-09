@@ -5,7 +5,7 @@ namespace App\Providers;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\View;
 use App\Models\BusinessSetting;
-
+use Illuminate\Support\Facades\Schema;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -22,7 +22,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        View::share('business', BusinessSetting::first() ?? (object)[
+        $business = Schema::hasTable('business_settings') ? BusinessSetting::first():null;
+
+        View::share('business', $business ?? (object)[
             'name' => '',
             'address' => '',
             'phone' => '',
